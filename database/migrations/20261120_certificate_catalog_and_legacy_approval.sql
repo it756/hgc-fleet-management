@@ -27,7 +27,8 @@ INSERT IGNORE INTO certificate_catalog(catalog_code,display_name,sheet_column,is
 ('PROFESSIONAL_INSURANCE','PROFESSIONAL INSURANCE','PROFESSIONAL INSURANCE',1,100),
 ('FITNESS','FITNESS','FITNESS',1,110),
 ('ROAD_TAX','ROAD TAX','ROAD TAX',1,120),
-('C29','C-29','C-29',1,130);
+('C29','C-29','C-29',1,130),
+('CROSS_BORDER_PERMIT_SA','CROSS BORDER PERMIT (SA)','CROSS BORDER PERMIT (SA)',1,140);
 
 ALTER TABLE certificate_submissions
     ADD COLUMN certificate_catalog_id BIGINT UNSIGNED DEFAULT NULL AFTER certificate_type_id,

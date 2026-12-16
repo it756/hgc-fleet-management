@@ -7,6 +7,9 @@
 !.env.example
 /config/connection-setup.key
 
+# Certificate workbook import contains private registration, driver and expiry data.
+/deployment/vps-certificate-data-refresh/data/certificate-import.json
+
 # Never commit local production/development credentials or uploaded documents.
 /secure/**
 !/secure/.htaccess
@@ -31,3 +34,9 @@ Thumbs.db
 # Test coverage
 coverage/
 build/
+
+# Private workbook payload for one-time VPS certificate import.
+/deployment/vps-certificate-workbook-update/certificate-data-refresh/data/certificate-import.json
+
+/tmp/certificate-workbook-inspection/
+/secure/certificate-workbook-inspection/

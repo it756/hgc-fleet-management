@@ -193,7 +193,8 @@ CREATE TABLE "certificate_sheet_register_values" (
   "spreadsheet_id" VARCHAR(100) NOT NULL,
   "sheet_name" VARCHAR(50) NOT NULL,
   "source_row_number" INTEGER NOT NULL,
-  "asset_scope" TEXT NOT NULL CHECK ("asset_scope" IN ('HORSE', 'TANKER')),
+  "source_group_number" INTEGER NOT NULL DEFAULT 1,
+  "asset_scope" TEXT NOT NULL CHECK ("asset_scope" IN ('HORSE', 'TANKER', 'FLATBED')),
   "asset_id" BIGINT DEFAULT NULL,
   "asset_match_status" TEXT NOT NULL CHECK ("asset_match_status" IN ('MATCHED', 'UNMATCHED', 'AMBIGUOUS')),
   "registration_snapshot" VARCHAR(150) NOT NULL,
@@ -865,7 +866,7 @@ CREATE INDEX "fk_certificate_catalog_change_requester" ON "certificate_catalog_c
 CREATE INDEX "fk_certificate_catalog_change_reviewer" ON "certificate_catalog_change_requests" ("reviewed_by");
 CREATE INDEX "idx_certificate_event" ON "certificate_events" ("certificate_submission_id", "created_at");
 CREATE INDEX "idx_certificate_actor" ON "certificate_events" ("actor_user_id", "created_at");
-CREATE UNIQUE INDEX "uq_certificate_register_cell" ON "certificate_sheet_register_values" ("spreadsheet_id", "sheet_name", "source_row_number", "certificate_column");
+CREATE UNIQUE INDEX "uq_certificate_register_cell" ON "certificate_sheet_register_values" ("spreadsheet_id", "sheet_name", "source_row_number", "source_group_number", "certificate_column");
 CREATE INDEX "idx_certificate_register_asset" ON "certificate_sheet_register_values" ("asset_scope", "registration_snapshot");
 CREATE INDEX "idx_certificate_register_expiry" ON "certificate_sheet_register_values" ("value_status", "expiry_date");
 CREATE INDEX "fk_certificate_register_asset" ON "certificate_sheet_register_values" ("asset_id");

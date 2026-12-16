@@ -19,19 +19,15 @@ function certificateSheetNorm(string $value): string
 
 function certificateSheetSyncEnabled(PDO $db): bool
 {
-    $q=$db->prepare("SELECT setting_value FROM system_settings WHERE setting_key='certificate_sheet_sync_enabled' LIMIT 1");
-    $q->execute();$value=$q->fetchColumn();
-    return $value===false||filter_var((string)$value,FILTER_VALIDATE_BOOLEAN);
+    // Certificate data is now maintained in FleetDesk from the workbook import.
+    // Keep the former writer disabled even if an old setting says it was enabled.
+    return false;
 }
 
 function certificateSheetQueue(PDO $db, int $submissionId): void
 {
-    $approved=$db->prepare("SELECT id FROM certificate_submissions WHERE id=? AND status='APPROVED' LIMIT 1");
-    $approved->execute([$submissionId]);
-    if(!$approved->fetchColumn())throw new RuntimeException('Only approved certificates can be queued for the Google Sheet.');
-    $q = $db->prepare("INSERT INTO certificate_sheet_sync_queue(certificate_submission_id,status,attempts,last_error,synced_at)
-        VALUES(?,'PENDING',0,NULL,NULL) ON DUPLICATE KEY UPDATE status='PENDING',last_error=NULL,synced_at=NULL");
-    $q->execute([$submissionId]);
+    // Deliberately do not queue certificate write-backs to Google Sheets.
+    return;
 }
 
 function certificateSheetSyncOne(PDO $db, int $queueId, ?string $spreadsheetId = null, ?string $tabOverride = null): bool
